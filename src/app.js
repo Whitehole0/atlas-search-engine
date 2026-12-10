@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import documentRoutes from "./routes/document.routes.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -12,5 +14,8 @@ app.get("/health", (req, res) => {
     message: "Atlas Search Engine API is running",
   });
 });
+
+app.use("/api/v1/documents", documentRoutes);
+app.use(errorHandler);
 
 export default app;
