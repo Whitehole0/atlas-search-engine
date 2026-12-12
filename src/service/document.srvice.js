@@ -1,7 +1,10 @@
 import * as documentRepository from "../repositories/document.repository.js";
+import indexManager from "./index-manager.js";
+export const createDocument = async (data) => {
+  const document = await documentRepository.create(data);
+  indexManager.addDocument(document);
 
-export const createDocument = (data) => {
-  return documentRepository.create(data);
+  return document;
 };
 
 export const getDocument = () => {
@@ -22,7 +25,9 @@ export const findDocumentById = async (id) => {
 
 export const deleteDocument = async (id) => {
   try {
-    return await documentRepository.deleteById(id);
+    const document = await documentRepository.deleteById(id);
+    indexManager.removeDocument(document);
+    return document;
   } catch (error) {
     if (error.code === "p2025") {
       const notFoundError = new Error("Document not found");
